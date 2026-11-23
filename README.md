@@ -181,9 +181,12 @@ dozens, most with none). Earlier figures quoted in this section (37 / 866 and
   lingers.
 - *Not found (404)* on `/about/`: caused by breadcrumb markup that named
   `/about/` as the parent. There is no such page, so the About Us crumb now
-  points at `/about/our-focus/` (fixed 2026-11-23). Validate the fix; it should
-  clear on recrawl. If a 404 or redirect error appears for any other URL, test
-  it against the live site first.
+  points at `/about/our-focus/` (fixed 2026-11-23), and `public/_redirects`
+  301-redirects `/about` and `/about/` to `/about/our-focus/` (a Cloudflare
+  Pages file, so it only works on the deployed site, not in `npm run dev`).
+  Validate the fix; Google should then list `/about/` as "Page with redirect"
+  instead. If a 404 or redirect error appears for any other URL, test it
+  against the live site first.
 - Bing's "Set up IndexNow" banner: deliberately skipped. The site changes
   rarely and Bing already crawls on its own. Revisit if Bing or its AI
   citations become a meaningful channel.
