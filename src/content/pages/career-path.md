@@ -6,6 +6,10 @@ hero:
   heading: The Redrock Team
   subheading: Join the next generation of transaction professionals.
   backgroundImage: /iStock-173242551-Adj.webp
+  cta:
+    - text: Explore Careers
+      href: /career-path/careers/
+      style: primary
 ---
 
 ## Building the Right Team for Clients
@@ -49,4 +53,9 @@ Every client project is team-based with clear responsibilities for the entire te
 
 ## Careers
 
-We look for the right talent, always. We look for exceptional university students who love all aspects of business, want to apply what they learn to real world projects, and aren't afraid of working hard to develop the skills necessary to be world-class advisors to the best businesses in the market. If you are interested in joining our team, please reach out to [careers@redrocksa.com](mailto:careers@redrocksa.com) with your resume and a brief introduction.
+We look for the right talent, always. We look for exceptional university students who love all aspects of business, want to apply what they learn to real world projects, and aren't afraid of working hard to develop the skills necessary to be world-class advisors to the best businesses in the market. If you are interested in joining our team, see our open positions and choose the path that fits you:
+
+- [Summer Internship](/career-path/careers/#internship)
+- [Full-Time Analyst](/career-path/careers/#analyst)
+
+Not sure which is right for you? You can still reach us at [careers@redrocksa.com](mailto:careers@redrocksa.com) with your resume and a brief introduction.

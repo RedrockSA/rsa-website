@@ -44,6 +44,11 @@ export const navItems: NavItem[] = [
     label: 'Career Path',
     href: '/career-path/',
     group: 'right',
+    dropdownColumns: 1,
+    children: [
+      { label: 'The Redrock Team', href: '/career-path/' },
+      { label: 'Careers', href: '/career-path/careers/' },
+    ],
   },
   {
     label: 'About Us',

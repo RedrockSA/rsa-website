@@ -1,0 +1,345 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroImage from '../../components/HeroImage.astro';
+import { breadcrumbSchema } from '../../utils/seo';
+
+// Child of /career-path/ (src/content/pages/career-path.md). Hand-built rather
+// than a markdown page because it needs tabs, a timeline graphic and mailto
+// links whose %27 must reach the browser untouched.
+
+// Same image as the About > Team page hero.
+const heroImage = '/iStock-1048931984.webp';
+
+// mailto hrefs are written out literally on purpose. The %27 is an
+// apostrophe; do not run these through encodeURIComponent or a URL builder,
+// which would double-escape it and break the subject line in some clients.
+const internshipMailto =
+  'mailto:careers@redrocksa.com?subject=I%27m%20interested%20in%20the%20Redrock%20Internship';
+const analystMailto =
+  'mailto:careers@redrocksa.com?subject=I%27m%20interested%20in%20the%20Redrock%20Analyst%20program';
+
+const internshipFacts = [
+  ['Term', 'Fixed-term, summer'],
+  ['Based', 'Utah and New York'],
+  ['Work', 'Remote, with travel from time to time'],
+  ['Review', 'Ongoing performance and milestone reviews during the internship'],
+];
+
+const internshipWho = [
+  'Currently enrolled undergraduate or graduate students — typically between junior and senior year, or at any stage of a graduate degree.',
+  'Coursework or demonstrated interest in finance, accounting, economics, or a related field.',
+  'Working fluency in Excel and PowerPoint. Financial modeling exposure is helpful but not required.',
+  'Careful writing and attention to detail. Much of what you produce will eventually be part of client deliverables.',
+  'Able to commit your professional time for the summer term.',
+  'Interest in corporate and transactional activities at founder- and family-owned businesses.',
+  'Authorized to work in the United States on a full-time basis for the summer term without employer sponsorship. Redrock does not sponsor work visas at this time.',
+];
+
+const ladder = [
+  { title: 'Analyst', note: 'Where you start.' },
+  { title: 'Associate', note: '' },
+  { title: 'Vice President', note: 'Where the five-year program takes you.' },
+  { title: 'Director', note: '' },
+  {
+    title: 'Managing Director & Partner',
+    note: 'Sources, manages, and leads all transactions, and is part of the Redrock partnership.',
+  },
+];
+
+const analystWho = [
+  "A completed bachelor's or master's degree (at the time the position begins), typically in finance, accounting, or a related field.",
+  'Zero to two years of experience. Prior investment banking, transaction advisory, valuation, corporate finance, or accounting experience is helpful.',
+  'Grounding in financial modeling and valuation.',
+  'Precision in written work. Materials leave this firm with your analysis in them.',
+  'Interest in a multi-year path rather than a two-year credential on the way somewhere else.',
+  'Excited by the fast pace and some unpredictability of live transactions.',
+  'Authorized to work in the United States on a full-time basis without employer sponsorship, now or in the future. Redrock does not sponsor work visas at this time.',
+];
+
+const tabs = [
+  { id: 'internship', label: 'Summer Internship' },
+  { id: 'analyst', label: 'Full-Time Analyst' },
+];
+
+// Shared utility strings, kept together so the two panels stay identical.
+const h3 = 'mt-10 mb-0 text-xl md:text-xl font-semibold text-secondary-800';
+const p = 'mt-3 mb-0 text-lg leading-[1.7778] text-secondary-800';
+const applyBox = 'mt-11 p-6 border border-secondary-200 border-l-[3px] border-l-[#C80026] rounded-sm bg-white';
+const btn =
+  'inline-block mt-5 px-6 py-3 bg-[#C80026] text-white hover:text-white hover:bg-[#a30020] font-semibold no-underline rounded-sm transition-colors';
+
+const breadcrumbs = breadcrumbSchema([
+  ['Career Path', '/career-path/'],
+  ['Careers', '/career-path/careers/'],
+]);
+---
+
+<BaseLayout
+  title="Careers | Redrock Strategic Advisors"
+  description="Summer internship and full-time analyst positions at Redrock Strategic Advisors, an independent M&A advisory firm in Utah and New York."
+  jsonLd={breadcrumbs}
+>
+  <section class="page-hero">
+    <HeroImage src={heroImage} />
+    <div class="relative z-10 flex flex-col items-center justify-center h-full text-center text-white px-4">
+      <h1 class="text-white mb-0">We Look for the Right People, Always</h1>
+    </div>
+  </section>
+
+  <main class="container-narrow py-16" style="min-height: 60vh;">
+    <!-- Same prose styling as the other content pages (PageLayout), so the
+         heading and intro match /career-path/ and the rest of the site. -->
+    <div class="prose prose-lg max-w-none">
+      <h2>Join The Team</h2>
+      <p>
+        Redrock Strategic Advisors is an independent M&amp;A advisory firm working with founder- and family-owned businesses across a variety of sectors and industries. We are looking for the right people to join our team — professionals who are passionate about advising business owners and participating in a variety of transactions that deliver meaningful impact to our clients.
+      </p>
+    </div>
+
+    <!-- Tabs. Without JS every panel stays visible and the tab row acts as
+         jump links; with JS only the selected panel shows. -->
+    <div id="careers-tabs" class="mt-10">
+      <div
+        role="tablist"
+        aria-label="Open positions"
+        class="flex flex-col sm:flex-row gap-0 border-b border-secondary-200"
+      >
+        {tabs.map((t, i) => (
+          <a
+            href={`#${t.id}`}
+            role="tab"
+            id={`tab-${t.id}`}
+            aria-controls={t.id}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-tab={t.id}
+            class="career-tab px-5 py-3 -mb-px border-b-[3px] border-transparent text-base font-semibold text-secondary-600 no-underline transition-colors"
+          >
+            {t.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- ============ INTERNSHIP ============ -->
+      <section
+        id="internship"
+        role="tabpanel"
+        aria-labelledby="tab-internship"
+        class="career-panel pt-10 scroll-mt-[110px]"
+      >
+        <p class="mt-0 mb-0 text-lg leading-[1.7778] text-secondary-800">
+          A fixed-term summer internship built as a hands-on introduction to middle-market investment banking. You will receive training throughout the program, and alongside it you will have meaningful client advisory assignments and other Redrock projects.
+        </p>
+
+        <dl class="mt-7 mb-0 px-5 py-5 sm:px-7 bg-[#FAEEF0] rounded-[3px] grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-6 gap-y-0 sm:gap-y-1 text-[0.9375rem]">
+          {internshipFacts.map(([term, value]) => (
+            <>
+              <dt class="text-secondary-600 mt-3 sm:mt-0">{term}</dt>
+              <dd class="m-0 font-medium text-secondary-800">{value}</dd>
+            </>
+          ))}
+        </dl>
+
+        <p class={`${p} mt-8`}>Redrock cares about professional excellence with our clients and about the development and experience of each member of our team. The internship is designed with both in mind.</p>
+
+        <h3 class={h3}>Training and Mentorship</h3>
+        <p class={p}>Training and mentorship run throughout the program rather than sitting only at the front or back end of it. You will work alongside experienced professionals on active client engagements and see how an M&amp;A advisory assignment moves from start to finish. Your performance will be formally reviewed during the internship.</p>
+
+        <h3 class={h3}>Commitment</h3>
+        <p class={p}>You will be expected to dedicate all of your professional time toward supporting Redrock and achieving a strong professional experience for yourself. M&amp;A advisory is a demanding field. You will be an integral part of our team, and you should expect periods of intensive work driven by client needs, Redrock priorities, and other transactional activities.</p>
+
+        <h3 class={h3}>Where You Will Work</h3>
+        <p class={p}>We currently have professionals in Utah and New York, and we plan to continue expanding. Aspects of this position are remote and aspects are in person, and travel may be required from time to time.</p>
+
+        <h3 class={h3}>What You Will Need</h3>
+        <p class={p}>Redrock will provide the materials, access and equipment necessary to perform your work. You are responsible for the care of those materials during your tenure with the firm. You will need to have a great remote spot to work from when we're not in person, where you can focus your time and attention on supporting transactions and the company.</p>
+
+        <h3 class={h3}>Who Should Apply</h3>
+        <ul class="list-none p-0 mt-3 mb-0">
+          {internshipWho.map((item) => (
+            <li class="relative pl-6 mt-2.5 text-lg leading-[1.7778] text-secondary-800 before:content-[''] before:absolute before:left-0.5 before:top-[0.8em] before:w-[9px] before:h-[2px] before:bg-[#C80026]">
+              {item}
+            </li>
+          ))}
+        </ul>
+
+        <div class={applyBox}>
+          <h3 class="mt-0 mb-0 text-xl md:text-xl font-semibold text-secondary-800">How to Apply</h3>
+          <p class="mt-2.5 mb-0 text-lg leading-[1.7778] text-secondary-800">Send us your resume and a short note about why this work interests you. The subject line is already filled in.</p>
+          <a class={btn} href={internshipMailto}>Email your application</a>
+          <p class="mt-3 mb-0 text-sm text-secondary-600">Or write to <a href="mailto:careers@redrocksa.com" class="text-secondary-600 underline hover:text-[#C80026]">careers@redrocksa.com</a> with the subject line "I'm interested in the Redrock Internship".</p>
+        </div>
+      </section>
+
+      <!-- ============ ANALYST ============ -->
+      <section
+        id="analyst"
+        role="tabpanel"
+        aria-labelledby="tab-analyst"
+        class="career-panel pt-10 scroll-mt-[110px]"
+      >
+        <p class="mt-0 mb-0 text-lg leading-[1.7778] text-secondary-800">
+          This is not a job. It is a career path that will prepare you to advise and interact with some of the best managers, business owners, and investors in our economy.
+        </p>
+
+        <!-- Career ladder: a vertical timeline, so it reads the same at every
+             width with no horizontal scrolling on a phone. -->
+        <div class="mt-8 px-5 py-6 sm:px-7 bg-[#FAEEF0] rounded-[3px]">
+          <ol class="list-none m-0 p-0 pl-8 relative before:content-[''] before:absolute before:left-[5px] before:top-3 before:bottom-3 before:w-[1.5px] before:bg-[#C80026]/40">
+            {ladder.map((step, i) => {
+              const last = i === ladder.length - 1;
+              return (
+                <li
+                  class={`relative py-2 font-semibold text-[1.0625rem] before:content-[''] before:absolute before:-left-8 before:top-[1.1rem] before:w-[11px] before:h-[11px] before:rounded-full before:border-[1.5px] before:border-[#C80026] ${
+                    last
+                      ? 'text-[#C80026] before:bg-[#C80026]'
+                      : 'text-secondary-900 before:bg-white'
+                  }`}
+                >
+                  {step.title}
+                  {step.note && (
+                    <span class="block font-normal text-[0.9375rem] leading-snug text-secondary-600">{step.note}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+          <p class="mt-5 mb-0 text-[0.9375rem] leading-snug text-secondary-600">We hire, train, and promote from within, and we want you to progress along this path. Advancement is contingent on your demonstrated ability to perform and progress.</p>
+        </div>
+
+        <h3 class={h3}>Your Path at Redrock</h3>
+        <p class={p}>You begin by building the foundation. You will be an important part of each deal team you join, advising clients on mergers, acquisitions, divestitures, recapitalizations, and other corporate finance transactions. Your involvement and focus will be critical, as your analysis, models, and materials affect whether a deal closes.</p>
+        <p class={p}>Early on, your focus is mastering the fundamentals and the internal standards we hold for every piece of work that reaches a client. We teach those standards deliberately, and we hand you responsibility as fast as you can carry it. Before long you will also be training upcoming team members who join after you.</p>
+        <p class={p}>From there you move steadily from producing deal materials to executing transactions: managing process, anticipating what is coming, working directly with clients and counterparties, and understanding how a deal moves from kickoff to close.</p>
+        <p class={p}>By the end of an initial five-year program you should be comfortable across all aspects of analytical and deal material preparation and have command of transaction execution from start to finish. That is what a new Vice President at Redrock looks like, and the path continues from there to Director and on to Managing Director &amp; Partner.</p>
+
+        <h3 class={h3}>How Progression Works</h3>
+        <p class={p}>The program is designed to support meaningful career progress over a measured five-year path from Analyst to Vice President. That path is not set in stone. We encourage our professionals to advance as quickly as their learning, ability, and experience will allow, and where certain skills take longer to develop we extend time in a role. Advancement is based on demonstrated capability rather than the calendar.</p>
+        <p class={p}>We conduct routine reviews throughout the program. These are not an annual formality. They exist so we can guide, course correct, and make sure you are on the right path and know where you stand.</p>
+
+        <h3 class={h3}>Where You Will Work</h3>
+        <p class={p}>We currently have professionals in Utah and New York, and we plan to continue expanding and building permanent bases of operations in those regions, and in other regions of the U.S. as the firm expands and opportunities arise.</p>
+
+        <h3 class={h3}>Who Should Apply</h3>
+        <ul class="list-none p-0 mt-3 mb-0">
+          {analystWho.map((item) => (
+            <li class="relative pl-6 mt-2.5 text-lg leading-[1.7778] text-secondary-800 before:content-[''] before:absolute before:left-0.5 before:top-[0.8em] before:w-[9px] before:h-[2px] before:bg-[#C80026]">
+              {item}
+            </li>
+          ))}
+        </ul>
+
+        <div class={applyBox}>
+          <h3 class="mt-0 mb-0 text-xl md:text-xl font-semibold text-secondary-800">How to Apply</h3>
+          <p class="mt-2.5 mb-0 text-lg leading-[1.7778] text-secondary-800">Send us your resume and a short note about what you want to be doing in five years. The subject line is already filled in.</p>
+          <a class={btn} href={analystMailto}>Email your application</a>
+          <p class="mt-3 mb-0 text-sm text-secondary-600">Or write to <a href="mailto:careers@redrocksa.com" class="text-secondary-600 underline hover:text-[#C80026]">careers@redrocksa.com</a> with the subject line "I'm interested in the Redrock Analyst program".</p>
+        </div>
+      </section>
+    </div>
+
+    <p class="mt-16 pt-6 mb-0 border-t border-secondary-200 text-sm text-secondary-600">
+      Redrock Strategic Advisors is an equal opportunity employer. We consider all qualified applicants without regard to any characteristic protected by applicable law.
+    </p>
+  </main>
+</BaseLayout>
+
+<style is:global>
+  /* Selected tab. Plain CSS keyed off aria-selected so the markup carries the
+     state once, for screen readers and styling alike. */
+  /* Hover previews the selected state: red label, a faint red underline and a
+     light gray wash. Declared before the selected rule so selected wins a tie. */
+  a.career-tab:hover {
+    color: #c80026;
+    border-bottom-color: rgba(200, 0, 38, 0.4);
+    background-color: #f1f5f9;
+  }
+  a.career-tab[aria-selected='true'] {
+    color: #c80026;
+    border-bottom-color: #c80026;
+  }
+  .career-tab:focus-visible {
+    outline: 2px solid #c80026;
+    outline-offset: -2px;
+  }
+  /* Only hide panels once JS has taken over; no-JS visitors see both. */
+  .tabs-js .career-panel[hidden] {
+    display: none;
+  }
+  @media (max-width: 639px) {
+    .career-tab {
+      border-bottom-width: 1px;
+      border-left: 3px solid transparent;
+      margin-bottom: 0;
+    }
+    a.career-tab:hover {
+      border-left-color: rgba(200, 0, 38, 0.4);
+      border-bottom-color: transparent;
+    }
+    a.career-tab[aria-selected='true'] {
+      border-left-color: #c80026;
+      border-bottom-color: transparent;
+    }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('careers-tabs');
+  if (root) {
+    root.classList.add('tabs-js');
+    const tabs = Array.from(root.querySelectorAll<HTMLAnchorElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const ids = tabs.map((t) => t.dataset.tab as string);
+
+    function select(id: string, focus = false) {
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === id;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      panels.forEach((p) => {
+        p.hidden = p.id !== id;
+      });
+    }
+
+    // #internship / #analyst deep links: pick the tab, then scroll to the
+    // panel (a hidden element can't be scrolled to by the browser itself).
+    function fromHash(scroll: boolean) {
+      const id = location.hash.slice(1);
+      if (ids.includes(id)) {
+        select(id);
+        if (scroll) {
+          document.getElementById(id)?.scrollIntoView({ block: 'start' });
+        }
+      } else {
+        select(ids[0]);
+      }
+    }
+
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = t.dataset.tab as string;
+        select(id);
+        history.replaceState(null, '', `#${id}`);
+      });
+      t.addEventListener('keydown', (e) => {
+        let next = -1;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+        if (e.key === 'Home') next = 0;
+        if (e.key === 'End') next = tabs.length - 1;
+        if (next >= 0) {
+          e.preventDefault();
+          const id = ids[next];
+          select(id, true);
+          history.replaceState(null, '', `#${id}`);
+        }
+      });
+    });
+
+    window.addEventListener('hashchange', () => fromHash(true));
+    fromHash(true);
+  }
+</script>
