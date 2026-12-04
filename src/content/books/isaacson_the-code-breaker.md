@@ -12,7 +12,7 @@ pages: 536
 yearPublished: 2021
 originalPublicationYear: 2021
 type: non-fiction
-primaryCategory: "biography-and-memoir"
+primaryCategory: "science-and-technology"
 topics: ["genetics-and-heredity", "scientific-discovery", "medicine", "ethics", "innovation"]
 secondaryCategories: ["science-and-technology", "health-and-food"]
 geography: "united-states"

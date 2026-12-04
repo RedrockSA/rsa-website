@@ -12,7 +12,7 @@ pages: 192
 yearPublished: 2002
 originalPublicationYear: 1997
 type: non-fiction
-primaryCategory: "biography-and-memoir"
+primaryCategory: "psychology"
 topics: ["purpose-and-meaning", "relationships", "education-and-learning", "resilience"]
 secondaryCategories: ["philosophy", "culture"]
 geography: "united-states"
